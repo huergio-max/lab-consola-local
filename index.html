@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consola Gestión Personal (Genérica)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1120;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #1d4ed8;
+      color: #dbeafe;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 10px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      font-size: 0.95rem;
+      margin: 0 0 10px 0;
+      color: #e2e8f0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    button.action {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    .btn-success { background: var(--success); color: #06281e; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .status-bar {
+      font-size: 0.8rem;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      margin-top: 10px;
+      word-break: break-word;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--surface-2);
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .pill-ok {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .pill-off {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Consola Personal API</h1>
+    <span class="badge" id="badgeModo">Local / Genérico</span>
+  </header>
+
+  <div class="container">
+    <!-- CONFIGURACIÓN MANUAL -->
+    <div class="card">
+      <h2>1. Conexión y Token Manual (Sin datos precargados)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="baseUrl">URL Base API</label>
+          <input id="baseUrl" type="url" value="https://api.naaloo.com" />
+        </div>
+        <div>
+          <label for="tokenInput">Token API (Consulta o Temporal F12)</label>
+          <input id="tokenInput" type="password" placeholder="Pegar token manualmente..." />
+        </div>
+        <div>
+          <label for="rutaEmpresas">Ruta listado empresas</label>
+          <input id="rutaEmpresas" type="text" value="/empresas" />
+        </div>
+        <div>
+          <label for="empresaSelect">Empresa disponible (o ID manual abajo)</label>
+          <select id="empresaSelect">
+            <option value="">-- Sin consultar aún --</option>
+          </select>
+        </div>
+        <div>
+          <label for="empresaManual">ID Empresa activo</label>
+          <input id="empresaManual" type="text" placeholder="Se completa al elegir o escribir..." />
+        </div>
+        <div>
+          <label for="rutaPersonal">Ruta personal</label>
+          <input id="rutaPersonal" type="text" value="/personal" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="action btn-secondary" onclick="traerEmpresas()">Traer Empresas</button>
+        <button class="action btn-primary" onclick="consultarPersonal()">Consultar Personal (GET)</button>
+        <button class="action btn-danger" onclick="limpiarCache()">Borrar Caché Local</button>
+      </div>
+      <div class="status-bar" id="statusBar">Listo. Pegá tu token para consultar o revisá datos guardados en caché local.</div>
+    </div>
+
+    <!-- PESTAÑAS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="cambiarTab('tabLista', this)">Nómina / Caché</button>
+      <button class="tab-btn" onclick="cambiarTab('tabForm', this)">Alta / Edición</button>
+      <button class="tab-btn" onclick="cambiarTab('tabJson', this)">Esquema JSON</button>
+    </div>
+
+    <!-- TAB 1: LISTA Y FILTRO -->
+    <div id="tabLista" class="card">
+      <h2>Registros en Memoria Local (<span id="contadorRegs">0</span>)</h2>
+      <input id="filtroInput" type="text" placeholder="Filtrar por nombre, legajo, CUIL, área o puesto..." oninput="renderTabla()" />
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Legajo</th>
+              <th>CUIL</th>
+              <th>Nombre Completo</th>
+              <th>Puesto</th>
+              <th>Área</th>
+              <th>Sector</th>
+              <th>Rol</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tablaBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: FORMULARIO POST / PUT -->
+    <div id="tabForm" class="card hidden">
+      <h2>Operación POST / PUT (Requiere token con permisos de escritura)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="metodoOp">Método</label>
+          <select id="metodoOp" onchange="toggleIdPut()">
+            <option value="POST">POST /personal/ (Alta)</option>
+            <option value="PUT">PUT /personal/{ID} (Actualizar)</option>
+          </select>
+        </div>
+        <div id="boxIdPut" class="hidden">
+          <label for="f_id">ID interno del registro</label>
+          <input id="f_id" type="number" placeholder="Ej: 1" />
+        </div>
+        <div>
+          <label for="f_nombre">nombre</label>
+          <input id="f_nombre" type="text" placeholder="Nombre_Ejemplo" />
+        </div>
+        <div>
+          <label for="f_apellido">apellido</label>
+          <input id="f_apellido" type="text" placeholder="Apellido_Ejemplo" />
+        </div>
+        <div>
+          <label for="f_cuil">cuil</label>
+          <input id="f_cuil" type="text" placeholder="00-00000000-0" />
+        </div>
+        <div>
+          <label for="f_legajo">legajo</label>
+          <input id="f_legajo" type="text" placeholder="LEG-0000" />
+        </div>
+        <div>
+          <label for="f_positionName">positionName</label>
+          <input id="f_positionName" type="text" placeholder="Puesto_Ejemplo" />
+        </div>
+        <div>
+          <label for="f_areaName">areaName</label>
+          <input id="f_areaName" type="text" placeholder="Area_Ejemplo" />
+        </div>
+        <div>
+          <label for="f_sectorName">sectorName</label>
+          <input id="f_sectorName" type="text" placeholder="Sector_Ejemplo" />
+        </div>
+        <div>
+          <label for="f_roleName">roleName</label>
+          <input id="f_roleName" type="text" placeholder="Rol_Ejemplo" />
+        </div>
+        <div>
+          <label for="f_nickname">nickname</label>
+          <input id="f_nickname" type="text" placeholder="" />
+        </div>
+        <div>
+          <label for="f_isActive">isActive</label>
+          <select id="f_isActive">
+            <option value="true">true (Activo)</option>
+            <option value="false">false (Inactivo)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="action btn-success" onclick="enviarRegistro()">Enviar a API</button>
+        <button class="action btn-secondary" onclick="agregarSoloLocal()">Guardar solo en Caché Local</button>
+      </div>
+    </div>
+
+    <!-- TAB 3: ESQUEMA JSON -->
+    <div id="tabJson" class="card hidden">
+      <h2>Estructura Base Limpia (Sin datos reales)</h2>
+      <pre id="jsonPreview"></pre>
+    </div>
+  </div>
+
+  <script>
+    const CACHE_KEY = "lab_personal_generico_v1";
+
+    const ESQUEMA_GENERICO = {
+      isActive: true,
+      roleName: "Rol_Ejemplo",
+      positionName: "Puesto_Ejemplo",
+      areaName: "Area_Ejemplo",
+      sectorName: "Sector_Ejemplo",
+      legajo: "LEG-0000",
+      cuil: "00-00000000-0",
+      nombre: "Nombre_Ejemplo",
+      apellido: "Apellido_Ejemplo",
+      nombreCompleto: "Apellido_Ejemplo Nombre_Ejemplo",
+      nickname: "",
+      image: "",
+      id: 0
+    };
+
+    let registros = [];
+
+    function setStatus(msg) {
+      document.getElementById("statusBar").textContent = msg;
+    }
+
+    function cambiarTab(idTab, btn) {
+      ["tabLista", "tabForm", "tabJson"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(idTab).classList.remove("hidden");
+      btn.classList.add("active");
+    }
+
+    function toggleIdPut() {
+      const m = document.getElementById("metodoOp").value;
+      document.getElementById("boxIdPut").classList.toggle("hidden", m !== "PUT");
+    }
+
+    document.getElementById("empresaSelect").addEventListener("change", (e) => {
+      document.getElementById("empresaManual").value = e.target.value;
+    });
+
+    function getHeaders() {
+      const token = document.getElementById("tokenInput").value.trim();
+      const emp = document.getElementById("empresaManual").value.trim();
+      const headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      };
+      if (token) headers["Authorization"] = `Bearer ${token}`;
+      if (emp) headers["X-Company-Id"] = emp;
+      return headers;
+    }
+
+    async function traerEmpresas() {
+      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
+      const ruta = document.getElementById("rutaEmpresas").value.trim().replace(/^\/+/, "");
+      const token = document.getElementById("tokenInput").value.trim();
+      if (!token) {
+        setStatus("Pegá el token manual antes de consultar empresas.");
+        return;
+      }
+      setStatus("Consultando empresas disponibles...");
+      try {
+        const res = await fetch(`${base}/${ruta}`, { headers: getHeaders() });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const lista = Array.isArray(data) ? data : (data.data || data.items || data.results || []);
+        const sel = document.getElementById("empresaSelect");
+        sel.innerHTML = '<option value="">-- Elegir empresa --</option>';
+        lista.forEach((emp, idx) => {
+          const id = emp.id ?? emp.companyId ?? idx;
+          const nom = emp.nombre || emp.name || emp.razonSocial || `Empresa ${id}`;
+          const opt = document.createElement("option");
+          opt.value = id;
+          opt.textContent = `${nom} (ID: ${id})`;
+          sel.appendChild(opt);
+        });
+        setStatus(`Empresas cargadas: ${lista.length}.`);
+      } catch (err) {
+        setStatus(`Error al traer empresas: ${err.message} (si el navegador bloquea CORS o no hay red, ingresá el ID manual).`);
+      }
+    }
+
+    async function consultarPersonal() {
+      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
+      const ruta = document.getElementById("rutaPersonal").value.trim().replace(/^\/+/, "");
+      const token = document.getElementById("tokenInput").value.trim();
+      if (!token) {
+        setStatus("Pegá el token manual para consultar.");
+        return;
+      }
+      setStatus("Consultando personal...");
+      try {
+        const res = await fetch(`${base}/${ruta}`, { headers: getHeaders() });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const lista = Array.isArray(data) ? data : (data.data || data.items || data.results || [data]);
+        registros = lista;
+        localStorage.setItem(CACHE_KEY, JSON.stringify(registros));
+        renderTabla();
+        setStatus(`Consulta OK: ${registros.length} registro(s) guardados en caché local.`);
+      } catch (err) {
+        setStatus(`Error al consultar: ${err.message}. Mostrando caché local disponible.`);
+      }
+    }
+
+    function armarPayloadForm() {
+      const nombre = document.getElementById("f_nombre").value.trim();
+      const apellido = document.getElementById("f_apellido").value.trim();
+      const metodo = document.getElementById("metodoOp").value;
+      const obj = {
+        isActive: document.getElementById("f_isActive").value === "true",
+        roleName: document.getElementById("f_roleName").value.trim(),
+        positionName: document.getElementById("f_positionName").value.trim(),
+        areaName: document.getElementById("f_areaName").value.trim(),
+        sectorName: document.getElementById("f_sectorName").value.trim(),
+        legajo: document.getElementById("f_legajo").value.trim(),
+        cuil: document.getElementById("f_cuil").value.trim(),
+        nombre,
+        apellido,
+        nombreCompleto: `${apellido} ${nombre}`.trim(),
+        nickname: document.getElementById("f_nickname").value.trim(),
+        image: ""
+      };
+      if (metodo === "PUT") {
+        obj.id = Number(document.getElementById("f_id").value || 0);
+      }
+      return obj;
+    }
+
+    async function enviarRegistro() {
+      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
+      const metodo = document.getElementById("metodoOp").value;
+      const payload = armarPayloadForm();
+      const url = metodo === "POST"
+        ? `${base}/personal/`
+        : `${base}/personal/${payload.id}`;
+
+      setStatus(`Enviando ${metodo}...`);
+      try {
+        const res = await fetch(url, {
+          method: metodo,
+          headers: getHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const respData = await res.json();
+        registros.unshift(respData);
+        localStorage.setItem(CACHE_KEY, JSON.stringify(registros));
+        renderTabla();
+        setStatus(`${metodo} exitoso (HTTP ${res.status}).`);
+      } catch (err) {
+        setStatus(`Error en ${metodo}: ${err.message}`);
+      }
+    }
+
+    function agregarSoloLocal() {
+      const payload = armarPayloadForm();
+      payload.id = payload.id || registros.length + 1;
+      registros.unshift(payload);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(registros));
+      renderTabla();
+      setStatus("Registro guardado únicamente en la caché local del dispositivo.");
+    }
+
+    function renderTabla() {
+      const filtro = document.getElementById("filtroInput").value.trim().toLowerCase();
+      const filtrados = registros.filter(r =>
+        JSON.stringify(r).toLowerCase().includes(filtro)
+      );
+      document.getElementById("contadorRegs").textContent = filtrados.length;
+      const tbody = document.getElementById("tablaBody");
+      tbody.innerHTML = "";
+      filtrados.forEach(r => {
+        const tr = document.createElement("tr");
+        const estadoHtml = r.isActive
+          ? '<span class="pill-ok">Activo</span>'
+          : '<span class="pill-off">Inactivo</span>';
+        tr.innerHTML = `
+          <td>${r.id ?? ""}</td>
+          <td>${r.legajo ?? ""}</td>
+          <td>${r.cuil ?? ""}</td>
+          <td>${r.nombreCompleto ?? `${r.apellido ?? ""} ${r.nombre ?? ""}`}</td>
+          <td>${r.positionName ?? ""}</td>
+          <td>${r.areaName ?? ""}</td>
+          <td>${r.sectorName ?? ""}</td>
+          <td>${r.roleName ?? ""}</td>
+          <td>${estadoHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function limpiarCache() {
+      localStorage.removeItem(CACHE_KEY);
+      registros = [];
+      renderTabla();
+      setStatus("Caché local borrada.");
+    }
+
+    // Inicialización desde caché local si existe
+    (function init() {
+      document.getElementById("jsonPreview").textContent = JSON.stringify(ESQUEMA_GENERICO, null, 2);
+      try {
+        const saved = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
+        if (Array.isArray(saved) && saved.length) {
+          registros = saved;
+          setStatus(`Caché local cargada (${registros.length} registro(s) disponibles sin conexión).`);
+        }
+      } catch {}
+      renderTabla();
+    })();
+  </script>
+</body>
+  </html>
+  
