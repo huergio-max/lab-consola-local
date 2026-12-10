@@ -3,564 +3,675 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consola Gestión Personal (Genérica)</title>
+  <title>Consola Operativa Naaloo</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #0b1120;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --success: #10b981;
-      --danger: #ef4444;
-      --radius: 12px;
+      --bg: #0b1020;
+      --card: #131b2e;
+      --card-2: #19243d;
+      --border: #273657;
+      --text: #e8eefc;
+      --muted: #98a8c7;
+      --accent: #3b82f6;
+      --accent-2: #2563eb;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --err: #dc2626;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 40px;
+      padding-bottom: 74px;
     }
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      background: rgba(11, 16, 32, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    header h1 {
-      font-size: 1.05rem;
-      margin: 0;
-      font-weight: 700;
-    }
+    header h1 { margin: 0; font-size: 1rem; font-weight: 700; }
     .badge {
       font-size: 0.72rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: #93c5fd;
       padding: 4px 8px;
       border-radius: 999px;
-      background: #1d4ed8;
-      color: #dbeafe;
       white-space: nowrap;
     }
-    .container {
+    main {
       max-width: 980px;
       margin: 0 auto;
-      padding: 14px;
-    }
-    .tabs {
+      padding: 12px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      border: none;
-      padding: 10px 8px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
+      gap: 12px;
     }
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 12px;
       padding: 14px;
-      margin-bottom: 14px;
-    }
-    .card h2 {
-      font-size: 0.95rem;
-      margin: 0 0 10px 0;
-      color: #e2e8f0;
-    }
-    .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
       gap: 10px;
     }
-    @media (min-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr 1fr; }
+    .card h2 { margin: 0; font-size: 0.95rem; color: #dbeafe; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
     }
     label {
-      display: block;
+      display: grid;
+      gap: 4px;
       font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 4px;
     }
-    input, select, textarea {
+    input, select {
       width: 100%;
-      padding: 10px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bg);
       color: var(--text);
-      font-size: 0.9rem;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-    button.action {
-      padding: 10px 14px;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary { background: #334155; color: #f8fafc; }
-    .btn-success { background: var(--success); color: #06281e; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .status-bar {
-      font-size: 0.8rem;
-      padding: 9px 12px;
-      border-radius: 8px;
-      background: var(--surface-2);
       border: 1px solid var(--border);
-      color: #cbd5e1;
-      margin-top: 10px;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    button.primary { background: var(--accent); border-color: var(--accent-2); }
+    button.success { background: var(--ok); border-color: var(--ok); }
+    button.danger { background: var(--err); border-color: var(--err); }
+    .status {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
       word-break: break-word;
     }
+    .status.ok { border-color: #15803d; color: #86efac; }
+    .status.err { border-color: #b91c1c; color: #fca5a5; }
+    .status.warn { border-color: #b45309; color: #fcd34d; }
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      margin-top: 10px;
+      border-radius: 10px;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td {
-      padding: 9px 10px;
-      text-align: left;
+      padding: 8px 10px;
       border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      text-align: left;
+      vertical-align: middle;
     }
-    th {
-      background: var(--surface-2);
-      color: #93c5fd;
-      font-weight: 600;
+    th { background: var(--card-2); color: #cbd5e1; position: sticky; top: 0; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 50%; object-fit: cover;
+      background: var(--card-2); display: inline-block;
     }
-    .pill-ok {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .pill {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 600;
     }
-    .pill-off {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75rem;
+    .pill.on { background: rgba(22, 163, 74, 0.2); color: #86efac; }
+    .pill.off { background: rgba(220, 38, 38, 0.2); color: #fca5a5; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 12px; }
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(11, 16, 32, 0.96); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); z-index: 30;
     }
-    pre {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-size: 0.78rem;
-      color: #e2e8f0;
+    nav.bottom button {
+      border-radius: 0; border: 0; background: transparent;
+      color: var(--muted); padding: 12px 6px; font-size: 0.8rem;
     }
-    .hidden { display: none; }
+    nav.bottom button.active {
+      color: #fff; background: var(--card-2); box-shadow: inset 0 2px 0 var(--accent);
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Consola Personal API</h1>
-    <span class="badge" id="badgeModo">Local / Genérico</span>
+    <h1>Consola Operativa Naaloo</h1>
+    <span class="badge">backend.naaloo.com</span>
   </header>
 
-  <div class="container">
-    <!-- CONFIGURACIÓN MANUAL -->
-    <div class="card">
-      <h2>1. Conexión y Token Manual (Sin datos precargados)</h2>
-      <div class="grid-2">
-        <div>
-          <label for="baseUrl">URL Base API</label>
-          <input id="baseUrl" type="url" value="https://api.naaloo.com" />
+  <main>
+    <!-- PESTAÑA 1: EMPLEADOS Y EMPRESAS -->
+    <section id="tab-empleados" class="tab-panel active">
+      <div class="card">
+        <h2>1. Acceso y Búsqueda de Empresas / Tenants</h2>
+        <div class="grid-2">
+          <label>
+            URL Base API
+            <input id="baseUrl" type="text" value="https://backend.naaloo.com" />
+          </label>
+          <label>
+            Token JWT (Bearer)
+            <input id="tokenInput" type="password" placeholder="Pegá tu JWT..." autocomplete="off" />
+          </label>
+          <label>
+            Empresa / Tenant encontrado
+            <select id="companySelect">
+              <option value="">-- Sin buscar aún --</option>
+            </select>
+          </label>
+          <label>
+            ID Empresa / Tenant activo
+            <input id="companyIdInput" type="text" placeholder="Ej: 1 o tenantId" />
+          </label>
         </div>
-        <div>
-          <label for="tokenInput">Token API (Consulta o Temporal F12)</label>
-          <input id="tokenInput" type="password" placeholder="Pegar token manualmente..." />
+        <div class="grid-2">
+          <label>
+            Ruta empresas (si querés probar otra)
+            <input id="companyPath" type="text" value="/auth/tenants" />
+          </label>
+          <label>
+            Proxy CORS opcional (vacío = directo)
+            <input id="corsProxy" type="text" placeholder="Ej: https://corsproxy.io/?" />
+          </label>
         </div>
-        <div>
-          <label for="rutaEmpresas">Ruta listado empresas</label>
-          <input id="rutaEmpresas" type="text" value="/empresas" />
+        <div class="row">
+          <button id="btnFindCompanies" class="primary" type="button">Buscar Empresas</button>
+          <button id="btnFetchStaff" class="success" type="button">Traer Nómina (/personal/)</button>
+          <button id="btnClearCache" class="danger" type="button">Limpiar Caché</button>
         </div>
-        <div>
-          <label for="empresaSelect">Empresa disponible (o ID manual abajo)</label>
-          <select id="empresaSelect">
-            <option value="">-- Sin consultar aún --</option>
-          </select>
-        </div>
-        <div>
-          <label for="empresaManual">ID Empresa activo</label>
-          <input id="empresaManual" type="text" placeholder="Se completa al elegir o escribir..." />
-        </div>
-        <div>
-          <label for="rutaPersonal">Ruta personal</label>
-          <input id="rutaPersonal" type="text" value="/personal" />
-        </div>
+        <div id="statusBox" class="status">Listo. Ingresá el token y tocá "Buscar Empresas" o "Traer Nómina".</div>
       </div>
 
-      <div class="btn-row">
-        <button class="action btn-secondary" onclick="traerEmpresas()">Traer Empresas</button>
-        <button class="action btn-primary" onclick="consultarPersonal()">Consultar Personal (GET)</button>
-        <button class="action btn-danger" onclick="limpiarCache()">Borrar Caché Local</button>
-      </div>
-      <div class="status-bar" id="statusBar">Listo. Pegá tu token para consultar o revisá datos guardados en caché local.</div>
-    </div>
-
-    <!-- PESTAÑAS -->
-    <div class="tabs">
-      <button class="tab-btn active" onclick="cambiarTab('tabLista', this)">Nómina / Caché</button>
-      <button class="tab-btn" onclick="cambiarTab('tabForm', this)">Alta / Edición</button>
-      <button class="tab-btn" onclick="cambiarTab('tabJson', this)">Esquema JSON</button>
-    </div>
-
-    <!-- TAB 1: LISTA Y FILTRO -->
-    <div id="tabLista" class="card">
-      <h2>Registros en Memoria Local (<span id="contadorRegs">0</span>)</h2>
-      <input id="filtroInput" type="text" placeholder="Filtrar por nombre, legajo, CUIL, área o puesto..." oninput="renderTabla()" />
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Legajo</th>
-              <th>CUIL</th>
-              <th>Nombre Completo</th>
-              <th>Puesto</th>
-              <th>Área</th>
-              <th>Sector</th>
-              <th>Rol</th>
-              <th>Estado</th>
-            </tr>
-          </thead>
-          <tbody id="tablaBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- TAB 2: FORMULARIO POST / PUT -->
-    <div id="tabForm" class="card hidden">
-      <h2>Operación POST / PUT (Requiere token con permisos de escritura)</h2>
-      <div class="grid-2">
-        <div>
-          <label for="metodoOp">Método</label>
-          <select id="metodoOp" onchange="toggleIdPut()">
-            <option value="POST">POST /personal/ (Alta)</option>
-            <option value="PUT">PUT /personal/{ID} (Actualizar)</option>
-          </select>
+      <div class="card">
+        <h2>2. Buscador de Empleados (<span id="staffCount">0</span>)</h2>
+        <div class="grid-3">
+          <label>
+            Buscar texto (nombre, apellido, alias, área, cargo)
+            <input id="qText" type="search" placeholder="Ej: Pérez, Logística..." />
+          </label>
+          <label>
+            Buscar por Legajo
+            <input id="qLegajo" type="search" placeholder="Ej: 1024" />
+          </label>
+          <label>
+            Buscar por CUIL / DNI
+            <input id="qCuil" type="search" placeholder="Ej: 2030..." />
+          </label>
         </div>
-        <div id="boxIdPut" class="hidden">
-          <label for="f_id">ID interno del registro</label>
-          <input id="f_id" type="number" placeholder="Ej: 1" />
+        <div class="grid-2">
+          <label>
+            Estado
+            <select id="qStatus">
+              <option value="all">Todos</option>
+              <option value="active">Solo activos</option>
+              <option value="inactive">Solo inactivos</option>
+            </select>
+          </label>
+          <label>
+            Consulta puntual en API por Legajo o ID Personal
+            <div class="row" style="margin-top:2px;">
+              <input id="lookupValue" type="text" placeholder="Nro Legajo o ID" style="flex:1;min-width:110px;" />
+              <button id="btnLookupLegajo" type="button">GET Legajo</button>
+              <button id="btnLookupPersonal" type="button">GET Personal ID</button>
+            </div>
+          </label>
         </div>
-        <div>
-          <label for="f_nombre">nombre</label>
-          <input id="f_nombre" type="text" placeholder="Nombre_Ejemplo" />
-        </div>
-        <div>
-          <label for="f_apellido">apellido</label>
-          <input id="f_apellido" type="text" placeholder="Apellido_Ejemplo" />
-        </div>
-        <div>
-          <label for="f_cuil">cuil</label>
-          <input id="f_cuil" type="text" placeholder="00-00000000-0" />
-        </div>
-        <div>
-          <label for="f_legajo">legajo</label>
-          <input id="f_legajo" type="text" placeholder="LEG-0000" />
-        </div>
-        <div>
-          <label for="f_positionName">positionName</label>
-          <input id="f_positionName" type="text" placeholder="Puesto_Ejemplo" />
-        </div>
-        <div>
-          <label for="f_areaName">areaName</label>
-          <input id="f_areaName" type="text" placeholder="Area_Ejemplo" />
-        </div>
-        <div>
-          <label for="f_sectorName">sectorName</label>
-          <input id="f_sectorName" type="text" placeholder="Sector_Ejemplo" />
-        </div>
-        <div>
-          <label for="f_roleName">roleName</label>
-          <input id="f_roleName" type="text" placeholder="Rol_Ejemplo" />
-        </div>
-        <div>
-          <label for="f_nickname">nickname</label>
-          <input id="f_nickname" type="text" placeholder="" />
-        </div>
-        <div>
-          <label for="f_isActive">isActive</label>
-          <select id="f_isActive">
-            <option value="true">true (Activo)</option>
-            <option value="false">false (Inactivo)</option>
-          </select>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>ID</th>
+                <th>Legajo</th>
+                <th>CUIL</th>
+                <th>Nombre y Apellido</th>
+                <th>Alias</th>
+                <th>Área / Sector</th>
+                <th>Cargo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="staffBody">
+              <tr><td colspan="9" style="color:var(--muted);text-align:center;padding:16px;">Sin empleados cargados todavía.</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="btn-row">
-        <button class="action btn-success" onclick="enviarRegistro()">Enviar a API</button>
-        <button class="action btn-secondary" onclick="agregarSoloLocal()">Guardar solo en Caché Local</button>
-      </div>
-    </div>
+    </section>
 
-    <!-- TAB 3: ESQUEMA JSON -->
-    <div id="tabJson" class="card hidden">
-      <h2>Estructura Base Limpia (Sin datos reales)</h2>
-      <pre id="jsonPreview"></pre>
-    </div>
-  </div>
+    <!-- PESTAÑA 2: MÓDULOS API -->
+    <section id="tab-modulos" class="tab-panel">
+      <div class="card">
+        <h2>3. Explorador de Otros Endpoints del Swagger</h2>
+        <div class="grid-3">
+          <label>
+            Módulo / Ruta
+            <select id="modulePath">
+              <option value="/personalLegajos/">/personalLegajos/ (Lista legajos)</option>
+              <option value="/personalAreas/">/personalAreas/ (Áreas y sectores)</option>
+              <option value="/cargos/">/cargos/ (Cargos)</option>
+              <option value="/oficinas/">/oficinas/ (Oficinas)</option>
+              <option value="/ausencias/personal/filtradas">/ausencias/personal/filtradas</option>
+              <option value="/fichajes/">/fichajes/ (Fichajes)</option>
+              <option value="/reclutamientoCandidatos/">/reclutamientoCandidatos/</option>
+            </select>
+          </label>
+          <label>
+            pageNumber
+            <input id="modPage" type="number" value="1" min="1" />
+          </label>
+          <label>
+            pageSize
+            <input id="modSize" type="number" value="50" min="1" max="500" />
+          </label>
+        </div>
+        <div class="row">
+          <button id="btnRunModule" class="primary" type="button">Consultar Módulo</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="modHead"><tr><th>Resultado</th></tr></thead>
+            <tbody id="modBody">
+              <tr><td style="color:var(--muted);text-align:center;padding:16px;">Elegí un módulo y tocá Consultar Módulo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 3: DETALLE / RESPUESTA -->
+    <section id="tab-detalle" class="tab-panel">
+      <div class="card">
+        <h2>4. Detalle del Último Registro o Respuesta</h2>
+        <div id="detailBox" class="status">Tocá una fila de empleados o consultá un legajo/ID para ver sus campos completos aquí.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button type="button" data-tab="tab-empleados" class="active">Empresas / Personal</button>
+    <button type="button" data-tab="tab-modulos">Módulos</button>
+    <button type="button" data-tab="tab-detalle">Detalle</button>
+  </nav>
 
   <script>
-    const CACHE_KEY = "lab_personal_generico_v1";
+    const CACHE_STAFF = "naaloo_staff_v1";
+    const CACHE_COMPANIES = "naaloo_companies_v1";
+    let staffList = [];
+    let companiesList = [];
 
-    const ESQUEMA_GENERICO = {
-      isActive: true,
-      roleName: "Rol_Ejemplo",
-      positionName: "Puesto_Ejemplo",
-      areaName: "Area_Ejemplo",
-      sectorName: "Sector_Ejemplo",
-      legajo: "LEG-0000",
-      cuil: "00-00000000-0",
-      nombre: "Nombre_Ejemplo",
-      apellido: "Apellido_Ejemplo",
-      nombreCompleto: "Apellido_Ejemplo Nombre_Ejemplo",
-      nickname: "",
-      image: "",
-      id: 0
-    };
+    const $ = (id) => document.getElementById(id);
 
-    let registros = [];
-
-    function setStatus(msg) {
-      document.getElementById("statusBar").textContent = msg;
+    function setStatus(msg, type = "") {
+      const box = $("statusBox");
+      box.textContent = msg;
+      box.className = "status" + (type ? " " + type : "");
     }
 
-    function cambiarTab(idTab, btn) {
-      ["tabLista", "tabForm", "tabJson"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(idTab).classList.remove("hidden");
-      btn.classList.add("active");
+    function esc(v) {
+      return String(v ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
     }
 
-    function toggleIdPut() {
-      const m = document.getElementById("metodoOp").value;
-      document.getElementById("boxIdPut").classList.toggle("hidden", m !== "PUT");
+    function safeImgUrl(u) {
+      const s = String(u ?? "").trim();
+      if (s.startsWith("https://") || s.startsWith("http://") || s.startsWith("data:image/")) return s;
+      return "";
     }
 
-    document.getElementById("empresaSelect").addEventListener("change", (e) => {
-      document.getElementById("empresaManual").value = e.target.value;
+    function switchTab(id) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      document.querySelectorAll("nav.bottom button").forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+      $(id).classList.add("active");
+    }
+
+    document.querySelectorAll("nav.bottom button").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    function getHeaders() {
-      const token = document.getElementById("tokenInput").value.trim();
-      const emp = document.getElementById("empresaManual").value.trim();
-      const headers = {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      };
-      if (token) headers["Authorization"] = `Bearer ${token}`;
-      if (emp) headers["X-Company-Id"] = emp;
-      return headers;
+    function extractArray(data) {
+      if (Array.isArray(data)) return data;
+      if (data && typeof data === "object") {
+        for (const k of ["items", "data", "results", "records", "content", "list", "tenants", "empresas"]) {
+          if (Array.isArray(data[k])) return data[k];
+        }
+      }
+      return null;
     }
 
-    async function traerEmpresas() {
-      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
-      const ruta = document.getElementById("rutaEmpresas").value.trim().replace(/^\/+/, "");
-      const token = document.getElementById("tokenInput").value.trim();
-      if (!token) {
-        setStatus("Pegá el token manual antes de consultar empresas.");
-        return;
-      }
-      setStatus("Consultando empresas disponibles...");
-      try {
-        const res = await fetch(`${base}/${ruta}`, { headers: getHeaders() });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const lista = Array.isArray(data) ? data : (data.data || data.items || data.results || []);
-        const sel = document.getElementById("empresaSelect");
-        sel.innerHTML = '<option value="">-- Elegir empresa --</option>';
-        lista.forEach((emp, idx) => {
-          const id = emp.id ?? emp.companyId ?? idx;
-          const nom = emp.nombre || emp.name || emp.razonSocial || `Empresa ${id}`;
-          const opt = document.createElement("option");
-          opt.value = id;
-          opt.textContent = `${nom} (ID: ${id})`;
-          sel.appendChild(opt);
-        });
-        setStatus(`Empresas cargadas: ${lista.length}.`);
-      } catch (err) {
-        setStatus(`Error al traer empresas: ${err.message} (si el navegador bloquea CORS o no hay red, ingresá el ID manual).`);
-      }
-    }
+    function normalizeEmployee(raw) {
+      const item = raw && typeof raw === "object" ? raw : {};
+      const leg = item.legajo && typeof item.legajo === "object" ? item.legajo : {};
+      const puesto = Array.isArray(leg.puestos) && leg.puestos[0] ? leg.puestos[0] : {};
+      const active =
+        typeof item.activo === "boolean" ? item.activo :
+        typeof item.isActive === "boolean" ? item.isActive :
+        Boolean(item.activo ?? item.isActive ?? true);
 
-    async function consultarPersonal() {
-      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
-      const ruta = document.getElementById("rutaPersonal").value.trim().replace(/^\/+/, "");
-      const token = document.getElementById("tokenInput").value.trim();
-      if (!token) {
-        setStatus("Pegá el token manual para consultar.");
-        return;
-      }
-      setStatus("Consultando personal...");
-      try {
-        const res = await fetch(`${base}/${ruta}`, { headers: getHeaders() });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const lista = Array.isArray(data) ? data : (data.data || data.items || data.results || [data]);
-        registros = lista;
-        localStorage.setItem(CACHE_KEY, JSON.stringify(registros));
-        renderTabla();
-        setStatus(`Consulta OK: ${registros.length} registro(s) guardados en caché local.`);
-      } catch (err) {
-        setStatus(`Error al consultar: ${err.message}. Mostrando caché local disponible.`);
-      }
-    }
+      const nombre = item.nombre ?? item.firstName ?? "";
+      const apellido = item.apellido ?? item.lastName ?? "";
+      const fullName = item.nombreCompleto ?? [nombre, apellido].filter(Boolean).join(" ");
+      const legajoNum =
+        typeof item.legajo === "string" || typeof item.legajo === "number"
+          ? String(item.legajo)
+          : String(leg.legajo ?? "");
 
-    function armarPayloadForm() {
-      const nombre = document.getElementById("f_nombre").value.trim();
-      const apellido = document.getElementById("f_apellido").value.trim();
-      const metodo = document.getElementById("metodoOp").value;
-      const obj = {
-        isActive: document.getElementById("f_isActive").value === "true",
-        roleName: document.getElementById("f_roleName").value.trim(),
-        positionName: document.getElementById("f_positionName").value.trim(),
-        areaName: document.getElementById("f_areaName").value.trim(),
-        sectorName: document.getElementById("f_sectorName").value.trim(),
-        legajo: document.getElementById("f_legajo").value.trim(),
-        cuil: document.getElementById("f_cuil").value.trim(),
+      return {
+        ...item,
+        id: item.id ?? leg.id ?? "",
+        legajo: legajoNum,
+        cuil: item.cuil ?? item.dni ?? item.taxId ?? "",
         nombre,
         apellido,
-        nombreCompleto: `${apellido} ${nombre}`.trim(),
-        nickname: document.getElementById("f_nickname").value.trim(),
-        image: ""
+        nombreCompleto: fullName,
+        alias: item.alias ?? item.nickname ?? "",
+        area: item.area ?? item.areaName ?? puesto.puestoAreaNombre ?? leg.hRArea?.nombre ?? "",
+        sector: item.sector ?? item.sectorName ?? puesto.puestoSectorNombre ?? "",
+        cargo: item.cargo ?? item.positionName ?? item.roleName ?? puesto.puestoCargoNombre ?? "",
+        image: item.image ?? "",
+        isActive: active
       };
-      if (metodo === "PUT") {
-        obj.id = Number(document.getElementById("f_id").value || 0);
-      }
-      return obj;
     }
 
-    async function enviarRegistro() {
-      const base = document.getElementById("baseUrl").value.trim().replace(/\/+$/, "");
-      const metodo = document.getElementById("metodoOp").value;
-      const payload = armarPayloadForm();
-      const url = metodo === "POST"
-        ? `${base}/personal/`
-        : `${base}/personal/${payload.id}`;
+    function buildUrl(path, params = {}) {
+      const base = $("baseUrl").value.trim().replace(/\/+$/, "");
+      const cleanPath = path.startsWith("/") ? path : "/" + path;
+      const u = new URL(base + cleanPath);
+      Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && String(v).trim() !== "") {
+          u.searchParams.set(k, String(v).trim());
+        }
+      });
+      const proxy = $("corsProxy").value.trim();
+      return proxy ? proxy + encodeURIComponent(u.toString()) : u.toString();
+    }
 
-      setStatus(`Enviando ${metodo}...`);
+    function authHeaders(includeCompany = true) {
+      const tok = $("tokenInput").value.trim();
+      if (!tok) throw new Error("Pegá primero tu token JWT.");
+      const h = {
+        "Authorization": /^bearer\s+/i.test(tok) ? tok : `Bearer ${tok}`,
+        "Accept": "application/json"
+      };
+      const cid = $("companyIdInput").value.trim();
+      if (includeCompany && cid) {
+        h["X-Company-Id"] = cid;
+        h["X-Tenant-Id"] = cid;
+      }
+      return h;
+    }
+
+    async function apiCall(path, { method = "GET", params = {}, body = null, includeCompany = true } = {}) {
+      const url = buildUrl(path, params);
+      const opts = {
+        method,
+        headers: authHeaders(includeCompany)
+      };
+      if (body !== null) {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = typeof body === "string" ? body : JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      const txt = await res.text();
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} en ${path}: ${txt.slice(0, 220)}`);
+      }
       try {
-        const res = await fetch(url, {
-          method: metodo,
-          headers: getHeaders(),
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const respData = await res.json();
-        registros.unshift(respData);
-        localStorage.setItem(CACHE_KEY, JSON.stringify(registros));
-        renderTabla();
-        setStatus(`${metodo} exitoso (HTTP ${res.status}).`);
-      } catch (err) {
-        setStatus(`Error en ${metodo}: ${err.message}`);
+        return JSON.parse(txt);
+      } catch {
+        return txt;
       }
     }
 
-    function agregarSoloLocal() {
-      const payload = armarPayloadForm();
-      payload.id = payload.id || registros.length + 1;
-      registros.unshift(payload);
-      localStorage.setItem(CACHE_KEY, JSON.stringify(registros));
-      renderTabla();
-      setStatus("Registro guardado únicamente en la caché local del dispositivo.");
-    }
-
-    function renderTabla() {
-      const filtro = document.getElementById("filtroInput").value.trim().toLowerCase();
-      const filtrados = registros.filter(r =>
-        JSON.stringify(r).toLowerCase().includes(filtro)
-      );
-      document.getElementById("contadorRegs").textContent = filtrados.length;
-      const tbody = document.getElementById("tablaBody");
-      tbody.innerHTML = "";
-      filtrados.forEach(r => {
-        const tr = document.createElement("tr");
-        const estadoHtml = r.isActive
-          ? '<span class="pill-ok">Activo</span>'
-          : '<span class="pill-off">Inactivo</span>';
-        tr.innerHTML = `
-          <td>${r.id ?? ""}</td>
-          <td>${r.legajo ?? ""}</td>
-          <td>${r.cuil ?? ""}</td>
-          <td>${r.nombreCompleto ?? `${r.apellido ?? ""} ${r.nombre ?? ""}`}</td>
-          <td>${r.positionName ?? ""}</td>
-          <td>${r.areaName ?? ""}</td>
-          <td>${r.sectorName ?? ""}</td>
-          <td>${r.roleName ?? ""}</td>
-          <td>${estadoHtml}</td>
-        `;
-        tbody.appendChild(tr);
+    function renderCompaniesSelect() {
+      const sel = $("companySelect");
+      sel.innerHTML = `<option value="">-- Seleccioná empresa / tenant --</option>`;
+      companiesList.forEach((c, idx) => {
+        const obj = typeof c === "object" && c ? c : { id: c, name: String(c) };
+        const val = obj.id ?? obj.tenantId ?? obj.tenant ?? idx;
+        const label = obj.name ?? obj.razonSocial ?? obj.tenant ?? obj.tenantId ?? `Empresa ${val}`;
+        const opt = document.createElement("option");
+        opt.value = String(val);
+        opt.textContent = `${label} (${val})`;
+        sel.appendChild(opt);
       });
     }
 
-    function limpiarCache() {
-      localStorage.removeItem(CACHE_KEY);
-      registros = [];
-      renderTabla();
-      setStatus("Caché local borrada.");
+    async function findCompanies() {
+      const custom = $("companyPath").value.trim();
+      const candidates = custom
+        ? [custom, "/auth/tenants", "/empresas/", "/businessNames/"]
+        : ["/auth/tenants", "/empresas/", "/businessNames/"];
+      const uniquePaths = [...new Set(candidates.filter(Boolean))];
+
+      setStatus("Buscando empresas / tenants en la API...");
+      for (const p of uniquePaths) {
+        try {
+          const data = await apiCall(p, { method: p === "/auth/tenants" ? "POST" : "GET", body: p === "/auth/tenants" ? {} : null, includeCompany: false });
+          const arr = extractArray(data);
+          if (arr && arr.length) {
+            companiesList = arr;
+            localStorage.setItem(CACHE_COMPANIES, JSON.stringify(companiesList));
+            renderCompaniesSelect();
+            const first = typeof arr[0] === "object" && arr[0] ? (arr[0].id ?? arr[0].tenantId ?? arr[0].tenant ?? "") : arr[0];
+            if (first !== "" && !$("companyIdInput").value.trim()) {
+              $("companyIdInput").value = String(first);
+              $("companySelect").value = String(first);
+            }
+            setStatus(`Encontradas ${arr.length} empresas/tenants desde ${p}.`, "ok");
+            return;
+          }
+        } catch (err) {
+          if (String(err.message).toLowerCase().includes("failed to fetch")) {
+            setStatus(
+              "El navegador bloqueó la conexión (Failed to fetch / CORS). Si abrís el HTML local, probá con un proxy CORS o consultá desde Python.",
+              "err"
+            );
+            return;
+          }
+        }
+      }
+      setStatus("No se obtuvo listado automático en las rutas probadas; podés escribir el ID Empresa / Tenant a mano.", "warn");
     }
 
-    // Inicialización desde caché local si existe
-    (function init() {
-      document.getElementById("jsonPreview").textContent = JSON.stringify(ESQUEMA_GENERICO, null, 2);
-      try {
-        const saved = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
-        if (Array.isArray(saved) && saved.length) {
-          registros = saved;
-          setStatus(`Caché local cargada (${registros.length} registro(s) disponibles sin conexión).`);
+    function renderStaff() {
+      const qText = $("qText").value.trim().toLowerCase();
+      const qLeg = $("qLegajo").value.trim().toLowerCase();
+      const qCuil = $("qCuil").value.trim().replaceAll("-", "").toLowerCase();
+      const st = $("qStatus").value;
+
+      const filtered = staffList.filter((r) => {
+        if (st === "active" && !r.isActive) return false;
+        if (st === "inactive" && r.isActive) return false;
+        if (qLeg && !String(r.legajo).toLowerCase().includes(qLeg)) return false;
+        if (qCuil && !String(r.cuil).replaceAll("-", "").toLowerCase().includes(qCuil)) return false;
+        if (qText) {
+          const blob = [r.nombreCompleto, r.nombre, r.apellido, r.alias, r.area, r.sector, r.cargo, r.id].join(" ").toLowerCase();
+          if (!blob.includes(qText)) return false;
         }
-      } catch {}
-      renderTabla();
-    })();
+        return true;
+      });
+
+      $("staffCount").textContent = `${filtered.length}/${staffList.length}`;
+      const tbody = $("staffBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:16px;">Sin coincidencias.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r, i) => {
+        const img = safeImgUrl(r.image);
+        const avatar = img
+          ? `<img class="avatar" src="${esc(img)}" alt="" />`
+          : `<span class="avatar" style="display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;">${esc((r.nombre || "?")[0])}</span>`;
+        const areaSec = [r.area, r.sector].filter(Boolean).join(" / ");
+        return `
+          <tr data-idx="${i}" style="cursor:pointer;">
+            <td>${avatar}</td>
+            <td>${esc(r.id)}</td>
+            <td>${esc(r.legajo)}</td>
+            <td>${esc(r.cuil)}</td>
+            <td>${esc(r.nombreCompleto)}</td>
+            <td>${esc(r.alias)}</td>
+            <td>${esc(areaSec)}</td>
+            <td>${esc(r.cargo)}</td>
+            <td><span class="pill ${r.isActive ? "on" : "off"}">${r.isActive ? "Activo" : "Inactivo"}</span></td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("tr[data-idx]").forEach((tr) => {
+        tr.addEventListener("click", () => {
+          const item = filtered[Number(tr.dataset.idx)];
+          $("detailBox").textContent = JSON.stringify(item, null, 2);
+          switchTab("tab-detalle");
+        });
+      });
+    }
+
+    async function fetchStaff() {
+      try {
+        setStatus("Consultando /personal/ ...");
+        const data = await apiCall("/personal/", { params: { pageNumber: 1, pageSize: 200 } });
+        const arr = extractArray(data);
+        if (!arr) {
+          $("detailBox").textContent = JSON.stringify(data, null, 2);
+          setStatus("Respuesta recibida sin array de nómina; revisá la pestaña Detalle.", "warn");
+          return;
+        }
+        staffList = arr.map(normalizeEmployee);
+        localStorage.setItem(CACHE_STAFF, JSON.stringify(staffList));
+        renderStaff();
+        setStatus(`Cargados ${staffList.length} empleados desde /personal/.`, "ok");
+      } catch (err) {
+        setStatus(err.message, "err");
+      }
+    }
+
+    async function lookupDirect(mode) {
+      const val = $("lookupValue").value.trim();
+      if (!val) {
+        setStatus("Ingresá un número de legajo o ID de personal.", "warn");
+        return;
+      }
+      const path = mode === "legajo"
+        ? `/personalLegajos/legajo/${encodeURIComponent(val)}`
+        : `/personal/${encodeURIComponent(val)}`;
+      try {
+        setStatus(`Consultando ${path} ...`);
+        const data = await apiCall(path);
+        const arr = extractArray(data);
+        if (arr) {
+          staffList = arr.map(normalizeEmployee);
+          localStorage.setItem(CACHE_STAFF, JSON.stringify(staffList));
+          renderStaff();
+        }
+        $("detailBox").textContent = JSON.stringify(data, null, 2);
+        setStatus(`Consulta ${path} completada.`, "ok");
+        switchTab("tab-detalle");
+      } catch (err) {
+        setStatus(err.message, "err");
+      }
+    }
+
+    async function runModule() {
+      const path = $("modulePath").value;
+      try {
+        setStatus(`Consultando ${path} ...`);
+        const data = await apiCall(path, {
+          params: {
+            pageNumber: $("modPage").value,
+            pageSize: $("modSize").value
+          }
+        });
+        const arr = extractArray(data) || (typeof data === "object" && data ? [data] : []);
+        const head = $("modHead");
+        const body = $("modBody");
+
+        if (!arr.length) {
+          head.innerHTML = `<tr><th>Resultado</th></tr>`;
+          body.innerHTML = `<tr><td style="padding:12px;">Sin registros en ${esc(path)}.</td></tr>`;
+        } else {
+          const cols = Object.keys(arr[0]).slice(0, 7);
+          head.innerHTML = `<tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>`;
+          body.innerHTML = arr.map((row) => {
+            const obj = typeof row === "object" && row ? row : { valor: row };
+            return `<tr>${cols.map((c) => {
+              const v = obj[c];
+              const txt = typeof v === "object" && v !== null ? JSON.stringify(v) : String(v ?? "");
+              return `<td>${esc(txt.slice(0, 90))}</td>`;
+            }).join("")}</tr>`;
+          }).join("");
+        }
+        $("detailBox").textContent = JSON.stringify(data, null, 2);
+        setStatus(`Módulo ${path} cargado (${arr.length} filas).`, "ok");
+      } catch (err) {
+        setStatus(err.message, "err");
+      }
+    }
+
+    $("companySelect").addEventListener("change", (e) => {
+      if (e.target.value) $("companyIdInput").value = e.target.value;
+    });
+    $("btnFindCompanies").addEventListener("click", findCompanies);
+    $("btnFetchStaff").addEventListener("click", fetchStaff);
+    $("btnLookupLegajo").addEventListener("click", () => lookupDirect("legajo"));
+    $("btnLookupPersonal").addEventListener("click", () => lookupDirect("personal"));
+    $("btnRunModule").addEventListener("click", runModule);
+
+    $("btnClearCache").addEventListener("click", () => {
+      staffList = [];
+      companiesList = [];
+      localStorage.removeItem(CACHE_STAFF);
+      localStorage.removeItem(CACHE_COMPANIES);
+      renderCompaniesSelect();
+      renderStaff();
+      setStatus("Caché local limpiada.", "ok");
+    });
+
+    ["qText", "qLegajo", "qCuil", "qStatus"].forEach((id) => {
+      $(id).addEventListener("input", renderStaff);
+      $(id).addEventListener("change", renderStaff);
+    });
+
+    try {
+      const savedStaff = JSON.parse(localStorage.getItem(CACHE_STAFF) || "[]");
+      if (Array.isArray(savedStaff)) {
+        staffList = savedStaff.map(normalizeEmployee);
+        renderStaff();
+      }
+      const savedComp = JSON.parse(localStorage.getItem(CACHE_COMPANIES) || "[]");
+      if (Array.isArray(savedComp)) {
+        companiesList = savedComp;
+        renderCompaniesSelect();
+      }
+    } catch {}
   </script>
 </body>
-  </html>
-  
+</html>
