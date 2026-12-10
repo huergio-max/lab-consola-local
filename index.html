@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Consola Operativa Naaloo</title>
+  <title>Consola Naaloo (Motor Python + JS)</title>
   <style>
     :root {
       --bg: #0b1020;
@@ -27,107 +27,66 @@
       padding-bottom: 74px;
     }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 20;
       background: rgba(11, 16, 32, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     header h1 { margin: 0; font-size: 1rem; font-weight: 700; }
     .badge {
       font-size: 0.72rem;
       background: var(--card-2);
       border: 1px solid var(--border);
-      color: #93c5fd;
+      color: #86efac;
       padding: 4px 8px;
       border-radius: 999px;
       white-space: nowrap;
     }
+    .badge.offline { color: #fca5a5; }
     main {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px;
-      display: grid;
-      gap: 12px;
+      max-width: 980px; margin: 0 auto; padding: 12px;
+      display: grid; gap: 12px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
-      display: grid;
-      gap: 10px;
+      display: grid; gap: 10px;
     }
     .card h2 { margin: 0; font-size: 0.95rem; color: #dbeafe; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-    }
-    label {
-      display: grid;
-      gap: 4px;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+    label { display: grid; gap: 4px; font-size: 0.78rem; color: var(--muted); }
     input, select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 0.88rem;
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 10px; font-size: 0.88rem;
     }
     .row { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      color: #fff;
-      background: var(--card-2);
-      border: 1px solid var(--border);
+      border: 0; border-radius: 8px; padding: 10px 13px;
+      font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      color: #fff; background: var(--card-2); border: 1px solid var(--border);
     }
     button.primary { background: var(--accent); border-color: var(--accent-2); }
     button.success { background: var(--ok); border-color: var(--ok); }
     button.danger { background: var(--err); border-color: var(--err); }
     .status {
-      font-size: 0.8rem;
-      line-height: 1.35;
-      padding: 10px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      word-break: break-word;
+      font-size: 0.8rem; line-height: 1.35; padding: 10px;
+      border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+      word-break: break-word; white-space: pre-wrap;
     }
     .status.ok { border-color: #15803d; color: #86efac; }
     .status.err { border-color: #b91c1c; color: #fca5a5; }
     .status.warn { border-color: #b45309; color: #fcd34d; }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: middle;
+      padding: 8px 10px; border-bottom: 1px solid var(--border);
+      text-align: left; vertical-align: middle;
     }
     th { background: var(--card-2); color: #cbd5e1; position: sticky; top: 0; }
     .avatar {
@@ -158,15 +117,15 @@
 </head>
 <body>
   <header>
-    <h1>Consola Operativa Naaloo</h1>
-    <span class="badge">backend.naaloo.com</span>
+    <h1>Consola Naaloo</h1>
+    <span id="engineBadge" class="badge offline">Verificando Python...</span>
   </header>
 
   <main>
-    <!-- PESTAÑA 1: EMPLEADOS Y EMPRESAS -->
+    <!-- PESTAÑA 1: EMPRESAS Y PERSONAL -->
     <section id="tab-empleados" class="tab-panel active">
       <div class="card">
-        <h2>1. Acceso y Búsqueda de Empresas / Tenants</h2>
+        <h2>1. Conexión Directa vía Motor Python Local</h2>
         <div class="grid-2">
           <label>
             URL Base API
@@ -184,41 +143,32 @@
           </label>
           <label>
             ID Empresa / Tenant activo
-            <input id="companyIdInput" type="text" placeholder="Ej: 1 o tenantId" />
-          </label>
-        </div>
-        <div class="grid-2">
-          <label>
-            Ruta empresas (si querés probar otra)
-            <input id="companyPath" type="text" value="/auth/tenants" />
-          </label>
-          <label>
-            Proxy CORS opcional (vacío = directo)
-            <input id="corsProxy" type="text" placeholder="Ej: https://corsproxy.io/?" />
+            <input id="companyIdInput" type="text" placeholder="Opcional / automático" />
           </label>
         </div>
         <div class="row">
           <button id="btnFindCompanies" class="primary" type="button">Buscar Empresas</button>
           <button id="btnFetchStaff" class="success" type="button">Traer Nómina (/personal/)</button>
+          <button id="btnExport" type="button">Exportar JSON</button>
           <button id="btnClearCache" class="danger" type="button">Limpiar Caché</button>
         </div>
-        <div id="statusBox" class="status">Listo. Ingresá el token y tocá "Buscar Empresas" o "Traer Nómina".</div>
+        <div id="statusBox" class="status">Listo. Pegá tu token y tocá "Buscar Empresas" o "Traer Nómina".</div>
       </div>
 
       <div class="card">
         <h2>2. Buscador de Empleados (<span id="staffCount">0</span>)</h2>
         <div class="grid-3">
           <label>
-            Buscar texto (nombre, apellido, alias, área, cargo)
-            <input id="qText" type="search" placeholder="Ej: Pérez, Logística..." />
+            Buscar texto (nombre, alias, área, cargo)
+            <input id="qText" type="search" placeholder="Filtrar..." />
           </label>
           <label>
             Buscar por Legajo
-            <input id="qLegajo" type="search" placeholder="Ej: 1024" />
+            <input id="qLegajo" type="search" placeholder="Nro legajo..." />
           </label>
           <label>
             Buscar por CUIL / DNI
-            <input id="qCuil" type="search" placeholder="Ej: 2030..." />
+            <input id="qCuil" type="search" placeholder="CUIL..." />
           </label>
         </div>
         <div class="grid-2">
@@ -231,11 +181,11 @@
             </select>
           </label>
           <label>
-            Consulta puntual en API por Legajo o ID Personal
+            Consulta puntual en API (Legajo o ID Personal)
             <div class="row" style="margin-top:2px;">
               <input id="lookupValue" type="text" placeholder="Nro Legajo o ID" style="flex:1;min-width:110px;" />
               <button id="btnLookupLegajo" type="button">GET Legajo</button>
-              <button id="btnLookupPersonal" type="button">GET Personal ID</button>
+              <button id="btnLookupPersonal" type="button">GET ID</button>
             </div>
           </label>
         </div>
@@ -247,10 +197,10 @@
                 <th>ID</th>
                 <th>Legajo</th>
                 <th>CUIL</th>
-                <th>Nombre y Apellido</th>
+                <th>Nombre Completo</th>
                 <th>Alias</th>
                 <th>Área / Sector</th>
-                <th>Cargo</th>
+                <th>Rol / Cargo</th>
                 <th>Estado</th>
               </tr>
             </thead>
@@ -265,15 +215,16 @@
     <!-- PESTAÑA 2: MÓDULOS API -->
     <section id="tab-modulos" class="tab-panel">
       <div class="card">
-        <h2>3. Explorador de Otros Endpoints del Swagger</h2>
+        <h2>3. Explorador de Endpoints Naaloo</h2>
         <div class="grid-3">
           <label>
-            Módulo / Ruta
+            Endpoint
             <select id="modulePath">
-              <option value="/personalLegajos/">/personalLegajos/ (Lista legajos)</option>
-              <option value="/personalAreas/">/personalAreas/ (Áreas y sectores)</option>
+              <option value="/personalLegajos/">/personalLegajos/ (Legajos)</option>
+              <option value="/personalAreas/">/personalAreas/ (Áreas)</option>
               <option value="/cargos/">/cargos/ (Cargos)</option>
               <option value="/oficinas/">/oficinas/ (Oficinas)</option>
+              <option value="/convenioColectivo/">/convenioColectivo/ (Convenios)</option>
               <option value="/ausencias/personal/filtradas">/ausencias/personal/filtradas</option>
               <option value="/fichajes/">/fichajes/ (Fichajes)</option>
               <option value="/reclutamientoCandidatos/">/reclutamientoCandidatos/</option>
@@ -295,18 +246,18 @@
           <table>
             <thead id="modHead"><tr><th>Resultado</th></tr></thead>
             <tbody id="modBody">
-              <tr><td style="color:var(--muted);text-align:center;padding:16px;">Elegí un módulo y tocá Consultar Módulo.</td></tr>
+              <tr><td style="color:var(--muted);text-align:center;padding:16px;">Elegí un endpoint y tocá Consultar Módulo.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- PESTAÑA 3: DETALLE / RESPUESTA -->
+    <!-- PESTAÑA 3: DETALLE JSON -->
     <section id="tab-detalle" class="tab-panel">
       <div class="card">
-        <h2>4. Detalle del Último Registro o Respuesta</h2>
-        <div id="detailBox" class="status">Tocá una fila de empleados o consultá un legajo/ID para ver sus campos completos aquí.</div>
+        <h2>4. Ficha Completa / Respuesta Cruda</h2>
+        <div id="detailBox" class="status">Tocá cualquier empleado en la tabla o consultá un ID para ver sus datos completos.</div>
       </div>
     </section>
   </main>
@@ -318,8 +269,8 @@
   </nav>
 
   <script>
-    const CACHE_STAFF = "naaloo_staff_v1";
-    const CACHE_COMPANIES = "naaloo_companies_v1";
+    const CACHE_STAFF = "naaloo_py_staff_v1";
+    const CACHE_COMPANIES = "naaloo_py_companies_v1";
     let staffList = [];
     let companiesList = [];
 
@@ -355,6 +306,44 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    async function checkEngine() {
+      const badge = $("engineBadge");
+      try {
+        const res = await fetch("/health");
+        if (!res.ok) throw new Error();
+        badge.textContent = "Motor Python OK";
+        badge.className = "badge";
+      } catch {
+        badge.textContent = "Sin motor Python";
+        badge.className = "badge offline";
+        setStatus("Abrí esta página desde http://127.0.0.1:8080 luego de ejecutar: python server.py", "warn");
+      }
+    }
+
+    async function pythonRequest(path, { method = "GET", params = {}, body = null, includeCompany = true } = {}) {
+      const token = $("tokenInput").value.trim();
+      if (!token) throw new Error("Pegá primero tu token JWT.");
+
+      const res = await fetch("/api/proxy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          baseUrl: $("baseUrl").value.trim(),
+          path,
+          method,
+          params,
+          body,
+          token,
+          companyId: includeCompany ? $("companyIdInput").value.trim() : ""
+        })
+      });
+      const envelope = await res.json();
+      if (!envelope.ok) {
+        throw new Error(`HTTP ${envelope.status || "ERR"} (${envelope.url || path}): ${envelope.error}`);
+      }
+      return envelope.data;
+    }
+
     function extractArray(data) {
       if (Array.isArray(data)) return data;
       if (data && typeof data === "object") {
@@ -369,84 +358,41 @@
       const item = raw && typeof raw === "object" ? raw : {};
       const leg = item.legajo && typeof item.legajo === "object" ? item.legajo : {};
       const puesto = Array.isArray(leg.puestos) && leg.puestos[0] ? leg.puestos[0] : {};
-      const active =
+      const isActive =
         typeof item.activo === "boolean" ? item.activo :
         typeof item.isActive === "boolean" ? item.isActive :
         Boolean(item.activo ?? item.isActive ?? true);
 
       const nombre = item.nombre ?? item.firstName ?? "";
       const apellido = item.apellido ?? item.lastName ?? "";
-      const fullName = item.nombreCompleto ?? [nombre, apellido].filter(Boolean).join(" ");
-      const legajoNum =
+      const nombreCompleto = item.nombreCompleto ?? [nombre, apellido].filter(Boolean).join(" ");
+      const legajo =
         typeof item.legajo === "string" || typeof item.legajo === "number"
           ? String(item.legajo)
           : String(leg.legajo ?? "");
 
+      const areaName = item.area ?? item.areaName ?? puesto.puestoAreaNombre ?? leg.hRArea?.nombre ?? "";
+      const sectorName = item.sector ?? item.sectorName ?? puesto.puestoSectorNombre ?? "";
+      const positionName = item.cargo ?? item.positionName ?? puesto.puestoCargoNombre ?? "";
+      const roleName = item.roleName ?? positionName ?? "";
+      const nickname = item.alias ?? item.nickname ?? "";
+
       return {
         ...item,
         id: item.id ?? leg.id ?? "",
-        legajo: legajoNum,
+        legajo,
         cuil: item.cuil ?? item.dni ?? item.taxId ?? "",
         nombre,
         apellido,
-        nombreCompleto: fullName,
-        alias: item.alias ?? item.nickname ?? "",
-        area: item.area ?? item.areaName ?? puesto.puestoAreaNombre ?? leg.hRArea?.nombre ?? "",
-        sector: item.sector ?? item.sectorName ?? puesto.puestoSectorNombre ?? "",
-        cargo: item.cargo ?? item.positionName ?? item.roleName ?? puesto.puestoCargoNombre ?? "",
+        nombreCompleto,
+        nickname,
+        areaName,
+        sectorName,
+        roleName,
+        positionName,
         image: item.image ?? "",
-        isActive: active
+        isActive
       };
-    }
-
-    function buildUrl(path, params = {}) {
-      const base = $("baseUrl").value.trim().replace(/\/+$/, "");
-      const cleanPath = path.startsWith("/") ? path : "/" + path;
-      const u = new URL(base + cleanPath);
-      Object.entries(params).forEach(([k, v]) => {
-        if (v !== undefined && v !== null && String(v).trim() !== "") {
-          u.searchParams.set(k, String(v).trim());
-        }
-      });
-      const proxy = $("corsProxy").value.trim();
-      return proxy ? proxy + encodeURIComponent(u.toString()) : u.toString();
-    }
-
-    function authHeaders(includeCompany = true) {
-      const tok = $("tokenInput").value.trim();
-      if (!tok) throw new Error("Pegá primero tu token JWT.");
-      const h = {
-        "Authorization": /^bearer\s+/i.test(tok) ? tok : `Bearer ${tok}`,
-        "Accept": "application/json"
-      };
-      const cid = $("companyIdInput").value.trim();
-      if (includeCompany && cid) {
-        h["X-Company-Id"] = cid;
-        h["X-Tenant-Id"] = cid;
-      }
-      return h;
-    }
-
-    async function apiCall(path, { method = "GET", params = {}, body = null, includeCompany = true } = {}) {
-      const url = buildUrl(path, params);
-      const opts = {
-        method,
-        headers: authHeaders(includeCompany)
-      };
-      if (body !== null) {
-        opts.headers["Content-Type"] = "application/json";
-        opts.body = typeof body === "string" ? body : JSON.stringify(body);
-      }
-      const res = await fetch(url, opts);
-      const txt = await res.text();
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} en ${path}: ${txt.slice(0, 220)}`);
-      }
-      try {
-        return JSON.parse(txt);
-      } catch {
-        return txt;
-      }
     }
 
     function renderCompaniesSelect() {
@@ -464,40 +410,36 @@
     }
 
     async function findCompanies() {
-      const custom = $("companyPath").value.trim();
-      const candidates = custom
-        ? [custom, "/auth/tenants", "/empresas/", "/businessNames/"]
-        : ["/auth/tenants", "/empresas/", "/businessNames/"];
-      const uniquePaths = [...new Set(candidates.filter(Boolean))];
-
-      setStatus("Buscando empresas / tenants en la API...");
-      for (const p of uniquePaths) {
+      const candidates = [
+        { path: "/auth/tenants", method: "POST", body: {} },
+        { path: "/empresas/", method: "GET", body: null },
+        { path: "/businessNames/", method: "GET", body: null }
+      ];
+      setStatus("Motor Python buscando empresas / tenants...");
+      for (const c of candidates) {
         try {
-          const data = await apiCall(p, { method: p === "/auth/tenants" ? "POST" : "GET", body: p === "/auth/tenants" ? {} : null, includeCompany: false });
+          const data = await pythonRequest(c.path, { method: c.method, body: c.body, includeCompany: false });
           const arr = extractArray(data);
           if (arr && arr.length) {
             companiesList = arr;
             localStorage.setItem(CACHE_COMPANIES, JSON.stringify(companiesList));
             renderCompaniesSelect();
             const first = typeof arr[0] === "object" && arr[0] ? (arr[0].id ?? arr[0].tenantId ?? arr[0].tenant ?? "") : arr[0];
-            if (first !== "" && !$("companyIdInput").value.trim()) {
+            if (first !== "") {
               $("companyIdInput").value = String(first);
               $("companySelect").value = String(first);
             }
-            setStatus(`Encontradas ${arr.length} empresas/tenants desde ${p}.`, "ok");
+            setStatus(`Encontradas ${arr.length} empresas/tenants en ${c.path}.`, "ok");
             return;
           }
         } catch (err) {
-          if (String(err.message).toLowerCase().includes("failed to fetch")) {
-            setStatus(
-              "El navegador bloqueó la conexión (Failed to fetch / CORS). Si abrís el HTML local, probá con un proxy CORS o consultá desde Python.",
-              "err"
-            );
+          if (String(err.message).includes("Pegá primero tu token")) {
+            setStatus(err.message, "warn");
             return;
           }
         }
       }
-      setStatus("No se obtuvo listado automático en las rutas probadas; podés escribir el ID Empresa / Tenant a mano.", "warn");
+      setStatus("No hubo listado de empresas automático (tu token ya tiene el tenant embebido). Probá directo 'Traer Nómina (/personal/)'.", "warn");
     }
 
     function renderStaff() {
@@ -512,7 +454,7 @@
         if (qLeg && !String(r.legajo).toLowerCase().includes(qLeg)) return false;
         if (qCuil && !String(r.cuil).replaceAll("-", "").toLowerCase().includes(qCuil)) return false;
         if (qText) {
-          const blob = [r.nombreCompleto, r.nombre, r.apellido, r.alias, r.area, r.sector, r.cargo, r.id].join(" ").toLowerCase();
+          const blob = [r.nombreCompleto, r.nombre, r.apellido, r.nickname, r.areaName, r.sectorName, r.roleName, r.positionName, r.id].join(" ").toLowerCase();
           if (!blob.includes(qText)) return false;
         }
         return true;
@@ -530,7 +472,8 @@
         const avatar = img
           ? `<img class="avatar" src="${esc(img)}" alt="" />`
           : `<span class="avatar" style="display:inline-flex;align-items:center;justify-content:center;font-size:0.7rem;">${esc((r.nombre || "?")[0])}</span>`;
-        const areaSec = [r.area, r.sector].filter(Boolean).join(" / ");
+        const areaSec = [r.areaName, r.sectorName].filter(Boolean).join(" / ");
+        const rolePos = [r.roleName, r.positionName].filter((v, idx, arr) => v && arr.indexOf(v) === idx).join(" · ");
         return `
           <tr data-idx="${i}" style="cursor:pointer;">
             <td>${avatar}</td>
@@ -538,9 +481,9 @@
             <td>${esc(r.legajo)}</td>
             <td>${esc(r.cuil)}</td>
             <td>${esc(r.nombreCompleto)}</td>
-            <td>${esc(r.alias)}</td>
+            <td>${esc(r.nickname)}</td>
             <td>${esc(areaSec)}</td>
-            <td>${esc(r.cargo)}</td>
+            <td>${esc(rolePos)}</td>
             <td><span class="pill ${r.isActive ? "on" : "off"}">${r.isActive ? "Activo" : "Inactivo"}</span></td>
           </tr>
         `;
@@ -548,27 +491,39 @@
 
       tbody.querySelectorAll("tr[data-idx]").forEach((tr) => {
         tr.addEventListener("click", () => {
-          const item = filtered[Number(tr.dataset.idx)];
-          $("detailBox").textContent = JSON.stringify(item, null, 2);
+          $("detailBox").textContent = JSON.stringify(filtered[Number(tr.dataset.idx)], null, 2);
           switchTab("tab-detalle");
         });
       });
     }
 
-    async function fetchStaff() {
+    async function fetchAllStaff() {
       try {
-        setStatus("Consultando /personal/ ...");
-        const data = await apiCall("/personal/", { params: { pageNumber: 1, pageSize: 200 } });
-        const arr = extractArray(data);
-        if (!arr) {
-          $("detailBox").textContent = JSON.stringify(data, null, 2);
-          setStatus("Respuesta recibida sin array de nómina; revisá la pestaña Detalle.", "warn");
-          return;
+        setStatus("Motor Python consultando /personal/ ...");
+        let page = 1;
+        const pageSize = 100;
+        let collected = [];
+
+        while (page <= 30) {
+          const data = await pythonRequest("/personal/", { params: { pageNumber: page, pageSize } });
+          const arr = extractArray(data);
+          if (!arr) {
+            if (page === 1) {
+              $("detailBox").textContent = JSON.stringify(data, null, 2);
+              setStatus("Respuesta recibida en formato objeto; revisá la pestaña Detalle.", "warn");
+              return;
+            }
+            break;
+          }
+          collected = collected.concat(arr);
+          if (arr.length < pageSize) break;
+          page += 1;
         }
-        staffList = arr.map(normalizeEmployee);
+
+        staffList = collected.map(normalizeEmployee);
         localStorage.setItem(CACHE_STAFF, JSON.stringify(staffList));
         renderStaff();
-        setStatus(`Cargados ${staffList.length} empleados desde /personal/.`, "ok");
+        setStatus(`Nómina completa cargada por Python: ${staffList.length} empleados.`, "ok");
       } catch (err) {
         setStatus(err.message, "err");
       }
@@ -584,8 +539,8 @@
         ? `/personalLegajos/legajo/${encodeURIComponent(val)}`
         : `/personal/${encodeURIComponent(val)}`;
       try {
-        setStatus(`Consultando ${path} ...`);
-        const data = await apiCall(path);
+        setStatus(`Motor Python consultando ${path} ...`);
+        const data = await pythonRequest(path);
         const arr = extractArray(data);
         if (arr) {
           staffList = arr.map(normalizeEmployee);
@@ -603,12 +558,9 @@
     async function runModule() {
       const path = $("modulePath").value;
       try {
-        setStatus(`Consultando ${path} ...`);
-        const data = await apiCall(path, {
-          params: {
-            pageNumber: $("modPage").value,
-            pageSize: $("modSize").value
-          }
+        setStatus(`Motor Python consultando ${path} ...`);
+        const data = await pythonRequest(path, {
+          params: { pageNumber: $("modPage").value, pageSize: $("modSize").value }
         });
         const arr = extractArray(data) || (typeof data === "object" && data ? [data] : []);
         const head = $("modHead");
@@ -640,10 +592,20 @@
       if (e.target.value) $("companyIdInput").value = e.target.value;
     });
     $("btnFindCompanies").addEventListener("click", findCompanies);
-    $("btnFetchStaff").addEventListener("click", fetchStaff);
+    $("btnFetchStaff").addEventListener("click", fetchAllStaff);
     $("btnLookupLegajo").addEventListener("click", () => lookupDirect("legajo"));
     $("btnLookupPersonal").addEventListener("click", () => lookupDirect("personal"));
     $("btnRunModule").addEventListener("click", runModule);
+
+    $("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(staffList, null, 2)], { type: "application/json" });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = u;
+      a.download = "naaloo-nomina.json";
+      a.click();
+      URL.revokeObjectURL(u);
+    });
 
     $("btnClearCache").addEventListener("click", () => {
       staffList = [];
@@ -652,7 +614,7 @@
       localStorage.removeItem(CACHE_COMPANIES);
       renderCompaniesSelect();
       renderStaff();
-      setStatus("Caché local limpiada.", "ok");
+      setStatus("Caché local borrada.", "ok");
     });
 
     ["qText", "qLegajo", "qCuil", "qStatus"].forEach((id) => {
@@ -672,6 +634,8 @@
         renderCompaniesSelect();
       }
     } catch {}
+
+    checkEngine();
   </script>
 </body>
 </html>
